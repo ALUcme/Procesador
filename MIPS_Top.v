@@ -12,43 +12,47 @@ module MIPS_Top (
     wire [31:0] pc_out, pc_next, pc_plus4, branch_target, jump_target, mux4_out;
     wire [31:0] dr1, dr2, imm_ext, alu_b, mem_read_data;
     wire [4:0]  write_reg;
-    wire [3:0]  alu_ctl;
+    wire [2:0]  alu_ctl_3b;
     wire [2:0]  alu_op;
     wire reg_dst, jump, branch, mem_read, mem_to_reg, mem_write, alu_src, en_br, ext_op, pc_src;
 
     assign PC_Actual = pc_out;
 
-    PC u_pc (
+    // 1. PC e inst_mem 
+    pc u_pc (
+        .n_calc_dr(pc_next),
+        .instrc_dr(pc_out),
         .clk(clk),
-        .reset(reset),
-        .PC_Next(pc_next),
-        .PC_Out(pc_out)
+        .reset(reset)
     );
 
-   inst_mem u_imem (
+    inst_mem u_imem (
         .instrc_dr(pc_out),
         .rec_instc(Instruccion_Actual)
     );
 
+    // 2. Unidad de Control + ExtOp para andi/ori
     Unidad_Control u_ctrl (
-        .op(Instruccion_Actual[31:26]),
+        .opcode(Instruccion_Actual[31:26]),
         .RegDst(reg_dst),
-        .Jump(jump),
-        .Branch(branch),
-        .MemRead(mem_read),
+        .ALU_Src(alu_src),
         .MemToReg(mem_to_reg),
-        .ALUOp(alu_op),
-        .MemWrite(mem_write),
-        .ALUSrc(alu_src),
         .en_BR(en_br),
-        .ExtOp(ext_op)
+        .MemRead(mem_read),
+        .MemWrite(mem_write),
+        .Branch(branch),
+        .Jump(jump),
+        .ALU_Op(alu_op)
     );
 
+    // ExtOp = 0 solo para andi (001100) y ori (001101); 1 para el resto
+    assign ext_op = ~((Instruccion_Actual[31:26] == 6'b001100) || (Instruccion_Actual[31:26] == 6'b001101));
+
+    // 3. Mux2 y reg_bank
     assign write_reg = (reg_dst) ? Instruccion_Actual[15:11] : Instruccion_Actual[20:16];
 
-    Banco_Registros u_rf (
+    reg_bank u_rf (
         .clk(clk),
-        .reset(reset),
         .en_BR(en_br),
         .AR1(Instruccion_Actual[25:21]),
         .AR2(Instruccion_Actual[20:16]),
@@ -58,28 +62,31 @@ module MIPS_Top (
         .DR2(dr2)
     );
 
+    // 4. Extensor de Inmediato
     Extensor_Inmediato u_ext (
         .Inmediato(Instruccion_Actual[15:0]),
         .ExtOp(ext_op),
         .ImmExt(imm_ext)
     );
 
+    // 5. Mux3, ALU_Control y ALUMIPS
     assign alu_b = (alu_src) ? imm_ext : dr2;
 
     ALU_Control u_aluctrl (
-        .ALUOp(alu_op),
+        .ALU_Op(alu_op),
         .funct(Instruccion_Actual[5:0]),
-        .ALUctl(alu_ctl)
+        .ALU_Ctl(alu_ctl_3b)
     );
 
     ALUMIPS u_alu (
-        .ALUctl(alu_ctl),
+        .ALUctl({1'b0, alu_ctl_3b}), 
         .A(dr1),
         .B(alu_b),
         .ALUOut(ALU_Resultado),
         .Zero(Zero_Flag)
     );
 
+    // 6. Memoria de Datos y Mux1
     Memoria_Datos u_dmem (
         .clk(clk),
         .MemWrite(mem_write),
@@ -91,6 +98,7 @@ module MIPS_Top (
 
     assign Dato_Escrito_Reg = (mem_to_reg) ? mem_read_data : ALU_Resultado;
 
+    // 7. Lógica de Siguiente PC
     assign pc_plus4      = pc_out + 32'd4;
     assign branch_target = pc_plus4 + {imm_ext[29:0], 2'b00};
     assign pc_src        = branch & Zero_Flag;
