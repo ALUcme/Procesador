@@ -72,10 +72,10 @@ module MIPS_Top_tb;
         input [31:0] esperado;
         input [255:0] nombre;
         begin
-            if (uut.u_rf.registros[reg_num] === esperado)
-                $display("[PASS] %0s -> Obtenido: 0x%08h (%0d)", nombre, uut.u_rf.registros[reg_num], $signed(uut.u_rf.registros[reg_num]));
+            if (uut.u_rf.registers[reg_num] === esperado)
+                $display("[PASS] %0s -> Obtenido: 0x%08h (%0d)", nombre, uut.u_rf.registers[reg_num], $signed(uut.u_rf.registers[reg_num]));
             else
-                $display("[FAIL] %0s -> Esperado: 0x%08h, Obtenido: 0x%08h", nombre, esperado, uut.u_rf.registros[reg_num]);
+                $display("[FAIL] %0s -> Esperado: 0x%08h, Obtenido: 0x%08h", nombre, esperado, uut.u_rf.registers[reg_num]);
         end
     endtask
 
