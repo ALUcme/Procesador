@@ -25,9 +25,9 @@ module MIPS_Top (
         .PC_Out(pc_out)
     );
 
-    Memoria_Instrucciones u_imem (
-        .PC(pc_out),
-        .Instruccion(Instruccion_Actual)
+   inst_mem u_imem (
+        .instrc_dr(pc_out),
+        .rec_instc(Instruccion_Actual)
     );
 
     Unidad_Control u_ctrl (
