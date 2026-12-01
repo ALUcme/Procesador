@@ -88,5 +88,4 @@ sim_build/
 # Archivos de datos/memoria generados temporalmente
 *.hex
 *.mif
-*.mem
 *.do
