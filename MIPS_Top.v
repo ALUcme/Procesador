@@ -53,13 +53,13 @@ module MIPS_Top (
 
     reg_bank u_rf (
         .clk(clk),
-        .en_BR(en_br),
-        .AR1(Instruccion_Actual[25:21]),
-        .AR2(Instruccion_Actual[20:16]),
-        .AW(write_reg),
-        .DW(Dato_Escrito_Reg),
-        .DR1(dr1),
-        .DR2(dr2)
+        .en_w(en_br),
+        .rdr1(Instruccion_Actual[25:21]),
+        .rdr2(Instruccion_Actual[20:16]),
+        .wdr(write_reg),
+        .wd(Dato_Escrito_Reg),
+        .rd1(dr1),
+        .rd2(dr2)
     );
 
     // 4. Extensor de Inmediato
