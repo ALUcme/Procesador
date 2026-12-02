@@ -21,7 +21,7 @@ module Unidad_Control (
         MemWrite = 1'b0;
         Branch   = 1'b0;
         Jump     = 1'b0;
-        ALU_Op   = 3'b00;
+        ALU_Op   = 3'b000;
 
         case (opcode)
             // Formato R: add, sub, slt, or, and (opcode = 000000)
@@ -34,7 +34,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b10;
+                ALU_Op   = 3'b010;
             end
 
             // lw: cargar palabra de memoria (opcode = 100011)
@@ -47,7 +47,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b00;
+                ALU_Op   = 3'b000;
             end
 
             // sw: guardar palabra en memoria (opcode = 101011)
@@ -60,7 +60,7 @@ module Unidad_Control (
                 MemWrite = 1'b1;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b00;
+                ALU_Op   = 3'b000;
             end
 
             // beq: saltar si son iguales (opcode = 000100)
@@ -73,7 +73,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b1;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b01;
+                ALU_Op   = 3'b001;
             end
 
             // addi: sumar inmediato (opcode = 001000)
@@ -86,7 +86,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b00;
+                ALU_Op   = 3'b000;
             end
 
             // andi: AND con inmediato (opcode = 001100)
@@ -99,7 +99,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b11;
+                ALU_Op   = 3'b011;
             end
 
             // ori: OR con inmediato (opcode = 001101)
@@ -112,7 +112,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b01;
+                ALU_Op   = 3'b100;
             end
 
             // slti: menor que con inmediato (opcode = 001010)
@@ -125,7 +125,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b0;
-                ALU_Op   = 3'b10;
+                ALU_Op   = 3'b101;
             end
 
             // j: salto incondicional (opcode = 000010)
@@ -138,7 +138,7 @@ module Unidad_Control (
                 MemWrite = 1'b0;
                 Branch   = 1'b0;
                 Jump     = 1'b1;
-                ALU_Op   = 3'b00;
+                ALU_Op   = 3'b000;
             end
         endcase
     end
