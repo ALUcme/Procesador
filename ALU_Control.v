@@ -6,12 +6,12 @@ module ALU_Control (
 
     always @(*) begin
         case (ALU_Op)
-            3'b00:  ALU_Ctl = 3'b010; // Suma (lw, sw, addi)
-            3'b01:  ALU_Ctl = 3'b110; // Resta para comparar en beq
-            3'b11:  ALU_Ctl = 3'b000; // AND logico (andi)
-            3'b100: ALU_Ctl = 3'b001; // OR logico (ori)
+            3'b000:  ALU_Ctl = 3'b010; // Suma (lw, sw, addi)
+            3'b001:  ALU_Ctl = 3'b110; // Resta para comparar en beq
+            3'b011:  ALU_Ctl = 3'b000; // AND logico (andi)
+            3'b010: ALU_Ctl = 3'b001; // OR logico (ori)
             3'b101: ALU_Ctl = 3'b111; // Menor que (slti)
-            3'b10: begin             // Instrucciones tipo R: revisa funct
+            3'b100: begin             // Instrucciones tipo R: revisa funct
                 case (funct)
                     6'b100000: ALU_Ctl = 3'b010; // add -> suma
                     6'b100010: ALU_Ctl = 3'b110; // sub -> resta
