@@ -1,0 +1,298 @@
+$date
+	Tue Dec  1 18:34:40 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_formato_r $end
+$var wire 1 ! zero_flag $end
+$var wire 32 " rd2 [31:0] $end
+$var wire 32 # rd1 [31:0] $end
+$var wire 32 $ pc_out [31:0] $end
+$var wire 32 % pc_next [31:0] $end
+$var wire 32 & instr [31:0] $end
+$var wire 32 ' alu_out [31:0] $end
+$var wire 3 ( alu_ctl_3b [2:0] $end
+$var reg 3 ) ALU_Op [2:0] $end
+$var reg 1 * clk $end
+$var reg 1 + en_w $end
+$var reg 1 , reset $end
+$var integer 32 - ciclo [31:0] $end
+$scope module u_alu $end
+$var wire 4 . ALUctl [3:0] $end
+$var wire 1 ! Zero $end
+$var wire 32 / B [31:0] $end
+$var wire 32 0 A [31:0] $end
+$var reg 32 1 ALUOut [31:0] $end
+$upscope $end
+$scope module u_aluctrl $end
+$var wire 3 2 ALU_Op [2:0] $end
+$var wire 6 3 funct [5:0] $end
+$var reg 3 4 ALU_Ctl [2:0] $end
+$upscope $end
+$scope module u_imem $end
+$var wire 32 5 rec_instc [31:0] $end
+$var wire 32 6 instrc_dr [31:0] $end
+$upscope $end
+$scope module u_pc $end
+$var wire 1 * clk $end
+$var wire 32 7 n_calc_dr [31:0] $end
+$var wire 1 , reset $end
+$var reg 32 8 instrc_dr [31:0] $end
+$upscope $end
+$scope module u_rf $end
+$var wire 1 * clk $end
+$var wire 1 + en_w $end
+$var wire 5 9 rdr1 [4:0] $end
+$var wire 5 : rdr2 [4:0] $end
+$var wire 32 ; wd [31:0] $end
+$var wire 5 < wdr [4:0] $end
+$var wire 32 = rd2 [31:0] $end
+$var wire 32 > rd1 [31:0] $end
+$var integer 32 ? i [31:0] $end
+$upscope $end
+$scope task check_reg $end
+$var reg 320 @ descripcion [319:0] $end
+$var reg 32 A esperado [31:0] $end
+$var reg 5 B reg_num [4:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx B
+bx A
+bx @
+b100000 ?
+b0 >
+b0 =
+b1010 <
+b0 ;
+b1001 :
+b1000 9
+b0 8
+b100 7
+b0 6
+b1000010010101000000100000 5
+b10 4
+b100000 3
+b10 2
+b0 1
+b0 0
+b0 /
+b10 .
+bx -
+1,
+0+
+0*
+b10 )
+b10 (
+b0 '
+b1000010010101000000100000 &
+b100 %
+b0 $
+b0 #
+b0 "
+1!
+$end
+#5000
+1*
+#10000
+0*
+#12000
+0!
+b100011 '
+b100011 1
+b100011 ;
+b1111 "
+b1111 /
+b1111 =
+b10100 #
+b10100 0
+b10100 >
+b1 -
+1+
+0,
+#15000
+b101 '
+b101 1
+b101 ;
+b110 .
+b110 (
+b110 4
+b100010 3
+b1011 <
+b1000010010101100000100010 &
+b1000010010101100000100010 5
+b1000 %
+b1000 7
+b100 $
+b100 6
+b100 8
+1*
+#20000
+0*
+#25000
+b1 '
+b1 1
+b1 ;
+b111 .
+b10100 "
+b10100 /
+b10100 =
+b1111 #
+b1111 0
+b1111 >
+b111 (
+b111 4
+b101010 3
+b1100 <
+b1000 :
+b1001 9
+b1001010000110000000101010 &
+b1001010000110000000101010 5
+b1100 %
+b1100 7
+b1000 $
+b1000 6
+b1000 8
+1*
+#26000
+b10 -
+#30000
+0*
+#35000
+1!
+b0 '
+b0 1
+b0 ;
+b1111 "
+b1111 /
+b1111 =
+b10100 #
+b10100 0
+b10100 >
+b1101 <
+b1001 :
+b1000 9
+b1000010010110100000101010 &
+b1000010010110100000101010 5
+b10000 %
+b10000 7
+b1100 $
+b1100 6
+b1100 8
+1*
+#36000
+b11 -
+#40000
+0*
+#45000
+0!
+b11111 '
+b11111 1
+b11111 ;
+b1 .
+b1 (
+b1 4
+b100101 3
+b1110 <
+b1000010010111000000100101 &
+b1000010010111000000100101 5
+b10100 %
+b10100 7
+b10000 $
+b10000 6
+b10000 8
+1*
+#46000
+b100 -
+#50000
+0*
+#55000
+b100 '
+b100 1
+b100 ;
+b0 .
+b0 (
+b0 4
+b100100 3
+b1111 <
+b1000010010111100000100100 &
+b1000010010111100000100100 5
+b11000 %
+b11000 7
+b10100 $
+b10100 6
+b10100 8
+1*
+#56000
+b101 -
+#60000
+0*
+#65000
+b100011 '
+b100011 1
+b100011 ;
+b10 .
+b10 (
+b10 4
+b100000 3
+b0 <
+b1000010010000000000100000 &
+b1000010010000000000100000 5
+b11100 %
+b11100 7
+b11000 $
+b11000 6
+b11000 8
+1*
+#66000
+b110 -
+#70000
+0*
+#75000
+x!
+bx '
+bx 1
+bx ;
+bx "
+bx /
+bx =
+bx #
+bx 0
+bx >
+bx 3
+bx <
+bx :
+bx 9
+bx &
+bx 5
+b100000 %
+b100000 7
+b11100 $
+b11100 6
+b11100 8
+1*
+#76000
+b111 -
+#80000
+0*
+#85000
+b100100 %
+b100100 7
+b100000 $
+b100000 6
+b100000 8
+1*
+#86000
+b100000001001000111101001100101011100100110111100101100001000000010010001110100001100000010110000100000001001000111010000110001001000000010100001010000011100100110111101110100011001010110001101100011011010010110111101101110001000000010010001111010011001010111001001101111001000000011110100111101001000000011000000101001 @
+b0 A
+b0 B
+b1000 -

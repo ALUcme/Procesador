@@ -26,6 +26,8 @@ module MIPS_Top_tb;
     integer ciclo;
 
     initial begin
+        $dumpfile("mips_completo.vcd");
+        $dumpvars(0, MIPS_Top_tb);
         clk = 0;
         reset = 1;
         #12;
@@ -64,7 +66,7 @@ module MIPS_Top_tb;
             $display("[FAIL] Memoria[0x08] (sw) -> Esperado: 35, Obtenido: %0d", uut.u_dmem.ram[2]);
 
         $display("==========================================================================");
-        $stop;
+        $finish;
     end
 
     task check_reg;

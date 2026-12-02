@@ -1,6 +1,5 @@
 # Icarus Verilog (iverilog) & GTKWave
 *.vvp
-*.vcd
 *.lxt
 *.lxt2
 *.fst
