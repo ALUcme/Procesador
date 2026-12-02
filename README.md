@@ -1,3 +1,5 @@
+## Codigo  mas organizado en la Branch Final 
+
 # Procesador MIPS Monociclo (32 bits) — ALUcme
 
 Implementación en Verilog HDL de un procesador MIPS monociclo de 32 bits con soporte para 13 instrucciones de los formatos R, I y J (`add`, `sub`, `and`, `or`, `slt`, `addi`, `andi`, `ori`, `slti`, `lw`, `sw`, `beq`, `j`).
